@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Mini Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="page">
+    <h1>Your assignments called. You put them on mute.</h1>
+
+    <div id="search-box">
+      <input type="text" id="search-input" placeholder="Search songs on iTunes...">
+      <button onclick="searchItunes()">Search</button>
+      <button onclick="showSongs(songs)">Reset</button>
+    </div>
+
+    <div id="filters">
+      <button onclick="filterSongs('all')">All</button>
+      <button onclick="filterSongs('slow')">Slow</button>
+      <button onclick="filterSongs('upbeat')">Upbeat</button>
+      <button onclick="filterSongs('late night')">Late night</button>
+    </div>
+
+    <p id="status"></p>
+
+    <div id="songs-grid"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
