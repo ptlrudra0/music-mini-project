@@ -42,9 +42,19 @@ function showSongs(list) {
 
     const card = document.createElement("div");
     card.className = "song-card";
+    if (!song.cover) {
+      card.style.cursor = "pointer";
+      card.onclick = function() {
+        openYouTube(song.youtube);
+      };
+    }
+
+    const coverHtml = song.cover
+      ? `<img src="${song.cover}" alt="${song.title}" onclick="openYouTube('${song.youtube}')">`
+      : "";
 
     card.innerHTML = `
-      <img src="${song.cover}" alt="${song.title}" onclick="openYouTube('${song.youtube}')">
+      ${coverHtml}
       <p class="song-title">${song.title}</p>
       <p class="song-artist">${song.artist}</p>
       <span class="song-mood">${cleanMood}</span>
@@ -94,14 +104,13 @@ function searchItunes() {
       }
 
       const itunesSongs = data.results.map(function(item) {
-        const bigCover = item.artworkUrl100.replace(/100x100bb/, "600x600bb");
         const ytSearchLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(item.trackName + " " + item.artistName);
 
         return {
           title: item.trackName,
           artist: item.artistName,
           mood: item.primaryGenreName || "iTunes",
-          cover: bigCover,
+          cover: "",
           youtube: ytSearchLink
         };
       });
