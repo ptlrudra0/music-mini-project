@@ -15,10 +15,10 @@ const songsData = [
   },
   {
     title: "Can't Take My Eyes Off You",
-    artist: "Frankie Valli",
+    artist: "Heath Ledger",
     mood: "upbeat",
     cover: "covers/cant-take-my-eyes-off-you.jpg",
-    youtube: "https://www.youtube.com/watch?v=J36z7AnhvOM"
+    youtube: "https://www.youtube.com/watch?v=rore790l_sk"
   },
   {
     title: "Evening Breeze",
@@ -68,6 +68,13 @@ const songsData = [
     mood: "upbeat",
     cover: "covers/beat-it.jpg",
     youtube: "https://www.youtube.com/watch?v=oRdxUFDoQe0"
+  },
+  {
+    title: "Stand By Me",
+    artist: "Ben E. King",
+    mood: "slow",
+    cover: "covers/stand-by-me.jpg",
+    youtube: "https://www.youtube.com/watch?v=TJx9E-rUqhg"
   }
 ];
 
