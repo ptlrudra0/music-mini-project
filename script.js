@@ -42,19 +42,9 @@ function showSongs(list) {
 
     const card = document.createElement("div");
     card.className = "song-card";
-    if (!song.cover) {
-      card.style.cursor = "pointer";
-      card.onclick = function() {
-        openYouTube(song.youtube);
-      };
-    }
-
-    const coverHtml = song.cover
-      ? `<img src="${song.cover}" alt="${song.title}" onclick="openYouTube('${song.youtube}')">`
-      : "";
 
     card.innerHTML = `
-      ${coverHtml}
+      <img src="${song.cover}" alt="${song.title}" onclick="openYouTube('${song.youtube}')">
       <p class="song-title">${song.title}</p>
       <p class="song-artist">${song.artist}</p>
       <span class="song-mood">${cleanMood}</span>
@@ -78,7 +68,7 @@ function filterSongs(selectedMood) {
   showSongs(filtered);
 }
 
-function searchItunes() {
+function searchSongs() {
   const rawInput = document.getElementById("search-input").value;
   const status = document.getElementById("status");
 
@@ -89,38 +79,19 @@ function searchItunes() {
     return;
   }
 
-  status.innerText = "Searching iTunes...";
+  const regex = new RegExp(cleanQuery.replace(/\s+/g, ".*"), "i");
+  const found = songs.filter(function(song) {
+    return regex.test(song.title + " " + song.artist);
+  });
 
-  const url = "https://itunes.apple.com/search?term=" + encodeURIComponent(cleanQuery) + "&media=music&entity=song&limit=8";
+  if (found.length === 0) {
+    showSongs([]);
+    status.innerText = "No songs found.";
+    return;
+  }
 
-  fetch(url)
-    .then(function(response) {
-      return response.json();
-    })
-    .then(function(data) {
-      if (data.results.length === 0) {
-        status.innerText = "No songs found.";
-        return;
-      }
-
-      const itunesSongs = data.results.map(function(item) {
-        const ytSearchLink = "https://www.youtube.com/results?search_query=" + encodeURIComponent(item.trackName + " " + item.artistName);
-
-        return {
-          title: item.trackName,
-          artist: item.artistName,
-          mood: item.primaryGenreName || "iTunes",
-          cover: "",
-          youtube: ytSearchLink
-        };
-      });
-
-      showSongs(itunesSongs);
-      status.innerText = "Showing iTunes results for: " + cleanQuery;
-    })
-    .catch(function() {
-      status.innerText = "Error fetching from iTunes.";
-    });
+  showSongs(found);
+  status.innerText = "Showing results for: " + cleanQuery;
 }
 
 function openYouTube(url) {
@@ -131,6 +102,6 @@ showSongs(songs);
 
 document.getElementById("search-input").addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
-    searchItunes();
+    searchSongs();
   }
 });
