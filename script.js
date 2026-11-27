@@ -63,18 +63,25 @@ const songsData = [
     youtube: "https://www.youtube.com/watch?v=Zi_XLOBDo_Y"
   },
   {
-    title: "Beat It",
-    artist: "Michael Jackson",
-    mood: "upbeat",
-    cover: "covers/beat-it.jpg",
-    youtube: "https://www.youtube.com/watch?v=oRdxUFDoQe0"
-  },
-  {
     title: "Stand By Me",
     artist: "Ben E. King",
     mood: "slow",
     cover: "covers/stand-by-me.jpg",
     youtube: "https://www.youtube.com/watch?v=TJx9E-rUqhg"
+  },
+  {
+    title: "Mere Bina",
+    artist: "Nikhil D'Souza",
+    mood: "slow",
+    cover: "covers/mere-bina.jpg",
+    youtube: "https://www.youtube.com/watch?v=XvUSsh3gdO4"
+  },
+  {
+    title: "Maharani",
+    artist: "Arpit Bala",
+    mood: "upbeat",
+    cover: "covers/maharani.jpg",
+    youtube: "https://www.youtube.com/watch?v=N1s-GN1SWqY"
   }
 ];
 
