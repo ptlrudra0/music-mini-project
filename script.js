@@ -28,34 +28,6 @@ const songsData = [
     youtube: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
   },
   {
-    title: "Tum Hi Ho",
-    artist: "Arijit Singh",
-    mood: "slow",
-    cover: "covers/tum-hi-ho.jpg",
-    youtube: "https://www.youtube.com/watch?v=WWZxDA81JFk"
-  },
-  {
-    title: "Perfect",
-    artist: "Ed Sheeran",
-    mood: "slow",
-    cover: "covers/perfect.jpg",
-    youtube: "https://www.youtube.com/watch?v=2Vv-BfVoq4g"
-  },
-  {
-    title: "Blinding Lights",
-    artist: "The Weeknd",
-    mood: "late night",
-    cover: "covers/blinding-lights.jpg",
-    youtube: "https://www.youtube.com/watch?v=4NRXx6U8ABQ"
-  },
-  {
-    title: "Uptown Funk",
-    artist: "Mark Ronson",
-    mood: "upbeat",
-    cover: "covers/uptown-funk.jpg",
-    youtube: "https://www.youtube.com/watch?v=OPf0YbXqDm0"
-  },
-  {
     title: "Billie Jean",
     artist: "Michael Jackson",
     mood: "late night",
