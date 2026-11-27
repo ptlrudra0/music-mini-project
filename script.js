@@ -4,21 +4,21 @@ const songsData = [
     artist: "Roy Orbison",
     mood: "upbeat",
     cover: "covers/oh-pretty-woman.jpg",
-    youtube: "https://www.youtube.com/watch?v=_plbXnZGfgI"
+    youtube: "https://www.youtube.com/watch?v=Ikweq0THs88"
   },
   {
     title: "Khoya Khoya Chand",
     artist: "Suman Sridhar",
     mood: "late night",
     cover: "covers/khoya-khoya-chand.jpg",
-    youtube: "https://www.youtube.com/watch?v=6vY2v6p3R9A"
+    youtube: "https://www.youtube.com/watch?v=zdrXrnxM_1U"
   },
   {
     title: "Can't Take My Eyes Off You",
     artist: "Frankie Valli",
     mood: "upbeat",
     cover: "covers/cant-take-my-eyes-off-you.jpg",
-    youtube: "https://www.youtube.com/watch?v=J36z7F4-3X8"
+    youtube: "https://www.youtube.com/watch?v=J36z7AnhvOM"
   },
   {
     title: "Evening Breeze",
@@ -72,7 +72,7 @@ function searchItunes() {
   const rawInput = document.getElementById("search-input").value;
   const status = document.getElementById("status");
 
-  const cleanQuery = rawInput.replace(/[^a-zA-Z0-9\s]/g, "").trim();
+  const cleanQuery = rawInput.replace(/[^\p{L}\p{N}\s]/gu, "").trim();
 
   if (cleanQuery === "") {
     status.innerText = "Please type a valid song or artist name.";
@@ -119,3 +119,9 @@ function openYouTube(url) {
 }
 
 showSongs(songs);
+
+document.getElementById("search-input").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    searchItunes();
+  }
+});
